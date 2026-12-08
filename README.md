@@ -114,17 +114,27 @@ main.nf  (Nextflow DSL2)
 
 ## Results Showcase
 
-### 1. Quality control
-
+### 1. Sequencing and alignment quality
+ 
 All 37 libraries (2 × 150 bp, paired-end) passed FastQC, were trimmed with fastp and aggregated with MultiQC into [`results/qc/multiqc_report.html`](results/qc/multiqc_report.html).
-
+ 
 - **Host alignment is high and consistent.** Uniquely mapped rates run **85.6 – 96.8 %**, with the *in vitro* human libraries clustering near 96.5 % and the *in vivo* mouse libraries at 86 – 90 %.
 - **featureCounts assignment** sits around **75 %** for host libraries and **85 %** for parasite libraries.
-- **Parasite burden is very low early and in colon**, as expected biologically: uniquely mapped parasite reads are **≤ 0.2 %** at 3–24 hpi and in colon, rising to **1.8 – 3.5 %** in ileum at 12 dpi. 
 - Library depth is **18.5 – 27.8 M read pairs** per sample after trimming.
-
-### 2. Sample structure — *in vitro* time course
-
+- *In vivo*, uniquely mapped parasite reads are **≤ 0.1 %** in colon and **1.8 – 3.5 %** in ileum at 12 dpi, consistent with the ileum being the primary infection site.
+ 
+### 2. Parasite transcript recovery across the time course
+ 
+![Parasite fraction of total reads](docs/figures/parasite_fraction_vs_time.jpg)
+ 
+Parasite reads climb from ~0.03 % of the library at 3 hpi to a peak near 1.1 % at 48 hpi, then fall back as the culture lyses. Detectable parasite genes follow the same curve (~150 → ~2,800 → ~1,000), so statistical power is strongly unequal across time points.
+ 
+![Transcripts detected vs sporozoite reference](docs/figures/transcripts_detected_vs_time.jpg)
+ 
+At a stringent threshold (≥ 100 reads) the free-sporozoite library detects ~2,300 genes against a maximum of ~520 at any *in vitro* point — a library-composition effect, since sporozoites carry no competing host RNA. This is why the sporozoite contrast is analysed separately and excluded from `cparvum_invitro_ref_3hpi`.
+ 
+### 3. Sample structure — *in vitro* time course
+ 
 ![PCA of in vitro samples](docs/figures/invitro_ref_3hpi_PCA.png)
 
 Principal component analysis of VST-transformed parasite counts separates the time course cleanly. **PC1 captures 76 % of the variance and PC2 a further 15 %**, together describing 91 % of the structure in the data. Replicates group tightly and the samples trace a continuous developmental trajectory: 3 h and 6 h sit adjacent, 24 h and 36 h are closely apposed, and 72 h is the most distant point along PC1. One replicate (`Infected_12h_rep2`) is displaced along PC2 relative to the other three 12 h replicates but was retained, as its overall profile remains consistent with its group.
