@@ -66,30 +66,10 @@ Reverse vaccinology sidesteps that bottleneck. Instead of starting from the orga
 
 ## Pipeline Architecture
 
-```
-main.nf  (Nextflow DSL2)
-│
-├── SRA_DOWNLOAD              prefetch + fasterq-dump, cached via storeDir
-├── FASTQC_RAW                raw read quality
-├── TRIM_FASTP                adapter / quality trimming  (Trim Galore optional)
-├── FASTQC_TRIM               post-trim quality
-│
-├── HOST ARM                              ├── PARASITE ARM
-│   ├── STAR_INDEX_HOST                   │   ├── GFF3_TO_GTF
-│   ├── STAR_ALIGN_HOST                   │   ├── STAR_INDEX_PARASITE
-│   ├── SAMTOOLS_STATS_HOST               │   ├── STAR_ALIGN_PARASITE
-│   ├── FEATURECOUNTS_HOST                │   ├── FEATURECOUNTS_PARASITE
-│   └── MERGE_COUNTS_HOST                 │   ├── MERGE_COUNTS_PARASITE
-│                                         │   └── PARASITE_BURDEN
-│
-├── DESEQ2                    five isolated analyses (see below)
-└── MULTIQC                   aggregated QC report
-        │
-        ▼  handover to downstream analysis
-├── Mfuzz soft time-series clustering   (in vitro, 3 hpi baseline)
-├── CDS → protein translation
-└── SignalP · DeepTMHMM · DeepLoc · InterProScan  →  feature integration
-```
+![Pipeline_Architecture](Pipeline_Architecture.jpeg)
+
+The exploratory stage is not decorative. In a dual RNA-seq experiment where the parasite fraction of each library varies more than thirty-fold across the time course, the shape of the data determines which comparisons are defensible — which is how the sporozoite contrast came to be isolated from the balanced time course, and why the up-regulation skew in the DE results is interpreted with the detection limits in view.
+
 
 ### Design decisions
 
