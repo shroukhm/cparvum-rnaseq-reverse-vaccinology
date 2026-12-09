@@ -212,32 +212,26 @@ Antigen candidate prioritisation integrates the expression and protein-feature l
 
 ```
 .
-├── main.nf                          Nextflow DSL2 entry point
-├── nextflow.config                  parameters, executor and resource profiles
-├── submit_cparvum_rnaseq.sh         SLURM submission script
-├── prepare_references.sh            reference download (GENCODE + NCBI RefSeq)
-├── assets/
-│   └── samplesheet_PRJNA1011005.csv
-├── bin/
-│   ├── cryptodb_gff3_to_gtf.py      parasite GFF → GTF, ncRNA genes retained
-│   ├── merge_featurecounts.py       per-sample counts → counts / TPM / FPKM matrices
-│   ├── parasite_burden.py           % reads mapping to C. parvum per sample
-│   └── deseq2_analysis.R            isolated DESeq2 analysis per contrast set
-├── envs/
-│   ├── deseq2_env.yml
-│   └── multiqc_env.yml
-├── downstream/
-│   ├── mfuzz_timeseries.R           soft clustering of the in vitro time course
-│   ├── extract_proteins.py          CDS → protein FASTA
-│   └── merge_protein_features.py    SignalP + DeepTMHMM + DeepLoc + InterProScan
+├── main.nf                               Nextflow DSL2 workflow definition
+├── nextflow.config                       parameters, executor and resource profiles
+│
+├── downstream/                           analysis after the Nextflow handover
+│   ├── 01_qc_transcript_detection.R      parasite reads, genes detected and % of library vs time
+│   ├── 02_sporozoite_ref_qc.R            transcript detection vs the free-sporozoite reference
+│   ├── 03_volcano_plots.R                volcano plots per contrast
+│   ├── 04_invivo_ileum_vs_colon.R        in vivo volcano, heatmap and summary figures
+│   ├── 05_mfuzz_time_series_clustering.R soft clustering of the in vitro time course
+│   └── merge_deeploc_res.py              merges DeepLoc output into the cluster table
+│
 ├── results/
-│   ├── qc/                          MultiQC report
-│   ├── differential_expression/     figures per analysis
-│   ├── clustering/                  Mfuzz figures + annotated membership table
-│   └── protein_features/            feature summaries
+│   ├── qc/                               MultiQC report across all 37 libraries
+│   ├── differential_expression/          per-analysis DE tables
+│   └── clustering/                       cluster membership
+│
 └── docs/
     ├── graphical_abstract.png
-    └── figures/
+    ├── Pipeline_Architecture.jpeg
+    └── figures/                          
 ```
 
 Raw reads, BAM files, reference genomes and STAR indices are **not** tracked here. All inputs are publicly retrievable, and `prepare_references.sh` reconstructs the reference set.
