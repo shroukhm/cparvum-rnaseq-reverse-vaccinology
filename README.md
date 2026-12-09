@@ -66,7 +66,7 @@ Reverse vaccinology sidesteps that bottleneck. Instead of starting from the orga
 
 ## Pipeline Architecture
 
-![Pipeline_Architecture](Pipeline_Architecture.jpeg)
+![Pipeline_Architecture](docs/Pipeline_Architecture.jpeg)
 
 The exploratory stage is not decorative. In a dual RNA-seq experiment where the parasite fraction of each library varies more than thirty-fold across the time course, the shape of the data determines which comparisons are defensible — which is how the sporozoite contrast came to be isolated from the balanced time course, and why the up-regulation skew in the DE results is interpreted with the detection limits in view.
 
