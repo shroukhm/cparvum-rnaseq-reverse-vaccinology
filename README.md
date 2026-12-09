@@ -157,6 +157,18 @@ Significance thresholds are **FDR < 0.05** and **\|log2FC\| ≥ 1** throughout. 
 <!-- FIGURE: volcano plot for a representative in vitro contrast, e.g. 72h vs 3h -->
 <!-- FIGURE: parasite_fraction_vs_time -->
 
+#### *In vitro*: developmental time course
+ 
+![DE gene counts per contrast](docs/figures/DEG_diverging_barplot_both.jpg)
+ 
+Against the 3 hpi baseline, the number of differentially expressed genes rises steadily with development — from 73 at 6 hpi to a maximum of **2,172 at 48 hpi** — then falls back at 72 hpi, mirroring the parasite recovery curve above. Against the free sporozoite the counts are far higher at every point, already exceeding 1,000 at 3 hpi, reflecting the wholesale transcriptional reprogramming that accompanies host-cell entry.
+ 
+Both contrast sets are **strongly skewed towards up-regulation** (2,040 up against 132 down at 48 hpi). Part of this is biological — intracellular development activates most of the genome — but part is a detection effect: with only ~150 parasite genes detectable at 3 hpi, many genes have little signal in the baseline and can only move upwards.
+ 
+![Volcano plot, 48 hpi vs 3 hpi](docs/figures/invitro_volcano_48h_vs_3h.jpg)
+ 
+The 48 hpi contrast shows the pattern most clearly: a broad, heavily populated up-regulated arm extending beyond log2FC 8, against a compact down-regulated set. The most significant down-regulated genes (`cgd7_480`, `cgd6_2600`, `cgd1_640`) are candidate early-invasion transcripts that are switched off once intracellular development is established.
+
 #### *In vivo*: ileum vs colon
 
 ![In vivo volcano plot](docs/figures/invivo_volcano.png)
